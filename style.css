@@ -1,0 +1,99 @@
+body{
+    background-color: rgb(13, 187, 187);
+}
+
+form {
+  margin: 0 auto;
+  margin-top: 50px;
+  width: 30%;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  padding: 30px;
+}
+
+
+
+label {
+  font-size: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+input[type="date"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid black;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  resize: vertical;
+}
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid black;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  resize: vertical;
+}
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid black;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  resize: vertical;
+}
+.cont1{
+    background-color: white;
+    border-radius: 2px solid black;
+    border-radius: 22.5px;
+    justify-content: center;
+    position: absolute;
+    right: 55rem;
+    height: 80vh;
+    width: 40vw;
+}
+button{
+    height: 60px;
+    width: 350px;
+    border: 2px solid black;
+    border-radius: 22.5px;
+    background: rgb(100, 6, 100);
+    color: white;
+    margin-left: 6%;
+    margin-bottom: 1%;
+}
+.cont3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cont{
+    position: relative;
+}
+.cont2{
+    background-color: white;
+    border-radius: 2px solid black;
+    border-radius: 22.5px;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    height: 80vh;
+    width: 100vh;
+}
+button:hover {
+  background-color: #3973b6;
+}
+h1{
+    color: purple;
+    text-align: center;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="cont">
+        <form>
+            <div class="cont1">
+                <h1>Add New Event</h1><br>
+                <label for="">Event Title:</label><br>
+                <input id="Event" type="text" placeholder=""><br>
+                <label for="">Event date</label><br>
+                <input id="date" type="date" placeholder=""><br>
+                <label id="Caty" for="">Category:</label>
+                <select id="conf">
+                    <option value="">Conference</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select><br />
+                <label for="">Discription:</label><br>
+                <input id="Disc" type="text" placeholder="">
+                <input id="submit">
+            </div>
+        </form>
+        <div class="cont2">
+            <h1>My Events</h1>
+            <div class="cont3">
+            </div>
+            <div class="con5"><button>Clear All Events</div></button>
+            <button>Add Sample Events
+        </div></button>
+        <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>date</th>
+          <th>Caty</th>
+          <th>Conf</th>
+          <th>Disc</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+    </div>
+    </div>
+
+    </div>
+
+</body>
+
+</html>
+<script>
+
+document.querySelector("form").addEventListener("submit", getData);
+
+
+function getData(e) {
+    e.preventDefault()
+    const taskEvent = document.querySelector("#Event").value;
+    const taskdate = document.querySelector("#date").value;
+    const taskCaty = document.querySelector("#Caty").value;
+    const taskConf = document.querySelector("#Conf").value;
+    const taskDisc = document.querySelector("#Disc").value;
+    console.log(taskEvent,taskdate,taskCaty, taskConf, taskDisc);
+      let taskObj = {
+        taskEvent,
+        taskdate,
+        taskCaty, 
+        taskConf, 
+        taskDisc
+    }
+    
+    console.log(taskObj);
+
+    displayTable(taskObj)
+
+    function displayTable(taskObj){
+    let row = document.createElement("tr");
+
+    let td1 = document.createElement("td");
+    td1.innerText = taskObj.taskEvent;
+
+    let td2 = document.createElement("td");
+    td2.innerText = taskObj.taskdate;
+
+    let td3 = document.createElement("td");
+    td3.innerText = taskObj.taskCaty;
+
+    
+
+    let td4 = document.createElement("td");
+    td4.innerText = taskObj.taskConf;
+    
+    let td5 = document.createElement("td");
+    td5.innerText = taskObj.taskDisc;
+
+    
+
+    document.querySelector("tbody").append(row);
+
+}
+    
+}
+
+</script>
