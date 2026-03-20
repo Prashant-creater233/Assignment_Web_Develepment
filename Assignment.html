@@ -9,6 +9,7 @@
 </head>
 
 <body>
+    <h1 class="F1">SMART EVENT DASHBOARD</h1>
 
     <div class="cont">
         <form>
@@ -17,9 +18,9 @@
                 <label for="">Event Title:</label><br>
                 <input id="Event" type="text" placeholder=""><br>
                 <label for="">Event date</label><br>
-                <input id="date" type="date" placeholder=""><br>
+                <input id="Date" type="date" placeholder=""><br>
                 <label id="Caty" for="">Category:</label>
-                <select id="conf">
+                <select id="Conf">
                     <option value="">Conference</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -27,90 +28,128 @@
                     <option value="4">4</option>
                     <option value="5">5</option>
                 </select><br />
-                <label for="">Discription:</label><br>
+                <label for="">Description:</label><br>
                 <input id="Disc" type="text" placeholder="">
-                <input id="submit">
+                <button id="addEvent" type="submit"  style="height: 5rem;width: 30rem;margin-left: 6vw;">Add Event</button>
             </div>
         </form>
         <div class="cont2">
             <h1>My Events</h1>
             <div class="cont3">
             </div>
-            <div class="con5"><button>Clear All Events</div></button>
-            <button>Add Sample Events
-        </div></button>
-        <table>
-      <thead>
-        <tr>
-          <th>Event</th>
-          <th>date</th>
-          <th>Caty</th>
-          <th>Conf</th>
-          <th>Disc</th>
-        </tr>
-      </thead>
-      <tbody>
-      </tbody>
-    </table>
+            <div class="con5" style="height: 5rem;width: 30rem;margin-left: 10vw;"><button>Clear All Events</div></button>
+            <div class="events" id="eventList"></div>
+
+            <button id="addSampleBtn"  style="height: 4rem;width: 30rem;margin-left: 10vw;">Add Sample Events</button>
+
+            <div id="eventsContainer"></div>
+
+            <!-- <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>date</th>
+                            <th>Caty</th>
+                            <th>Conf</th>
+                            <th>Disc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table> -->
+        </div>
     </div>
     </div>
 
     </div>
+
 
 </body>
 
 </html>
 <script>
 
-document.querySelector("form").addEventListener("submit", getData);
+    const addBtn = document.getElementById("addEvent");
+    const eventList = document.getElementById("eventList");
 
+    addBtn.addEventListener("click", function (e) {
+        e.preventDefault()
+        const event = document.getElementById("Event").value;
+        const date = document.getElementById("Date").value;
+        // const caty = document.getElementById("Caty").value;
+        const conf = document.getElementById("Conf").value;
+        const disc = document.getElementById("Disc").value;
 
-function getData(e) {
-    e.preventDefault()
-    const taskEvent = document.querySelector("#Event").value;
-    const taskdate = document.querySelector("#date").value;
-    const taskCaty = document.querySelector("#Caty").value;
-    const taskConf = document.querySelector("#Conf").value;
-    const taskDisc = document.querySelector("#Disc").value;
-    console.log(taskEvent,taskdate,taskCaty, taskConf, taskDisc);
-      let taskObj = {
-        taskEvent,
-        taskdate,
-        taskCaty, 
-        taskConf, 
-        taskDisc
-    }
+        // if (event === "" || date === "" || caty === "" || conf === "" || disc === "") {
+        //     alert("Please fill all fields");
+        //     // return;
+        // }
+
+        // create card
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+        <h3>${event}</h3>
+        <p>Date: ${date}</p>
+
+        
+        <p>Category: ${conf}</p>
+        <p>Discription: ${disc}</p>
+        <button class="delete">Delete</button>
+      `;
+
+        eventList.appendChild(card);
+
+        // clear inputs
+        document.getElementById("Event").value = "";
+        document.getElementById("Date").value = "";
+        document.getElementById("Caty").value = "";
+        document.getElementById("Conf").value = "";
+        document.getElementById("Disc").value = "";
+    });
+
+    // Event Delegation
+    eventList.addEventListener("click", function (e) {
+        if (e.target.classList.contains("delete")) {
+            e.target.parentElement.remove();
+        }
+    });
+
+    const eventsContainer = document.getElementById("eventsContainer");
+
+    document.getElementById("addSampleBtn").addEventListener("click", function () {
+        eventsContainer.innerHTML = `
+      <div class="card">
+        <h3>Web Development Conference</h3>
+        <p>📅 2026-02-15</p>
+        <span class="badge">Conference</span>
+        <p>Annual conference on modern web technologies.</p>
+        <button class="delete-btn">✖</button>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript Workshop</h3>
+        <p>📅 2026-02-20</p>
+        <span class="badge">Workshop</span>
+        <p>Hands-on JavaScript learning session.</p>
+        <button class="delete-btn">✖</button>
+      </div>
+    `;
+    });
+
+    // Delete event
+    eventsContainer.addEventListener("click", function (e) {
+        if (e.target.classList.contains("delete-btn")) {
+            e.target.parentElement.remove();
+        }
+    });
     
-    console.log(taskObj);
+    // cont5.addEventListener("click", function (e) {
+    //     if (e.target.classList.contains("eventsContainer")) {
+    //         e.target.parentElement.remove();
+    //     }
+    // });
 
-    displayTable(taskObj)
-
-    function displayTable(taskObj){
-    let row = document.createElement("tr");
-
-    let td1 = document.createElement("td");
-    td1.innerText = taskObj.taskEvent;
-
-    let td2 = document.createElement("td");
-    td2.innerText = taskObj.taskdate;
-
-    let td3 = document.createElement("td");
-    td3.innerText = taskObj.taskCaty;
-
-    
-
-    let td4 = document.createElement("td");
-    td4.innerText = taskObj.taskConf;
-    
-    let td5 = document.createElement("td");
-    td5.innerText = taskObj.taskDisc;
-
-    
-
-    document.querySelector("tbody").append(row);
-
-}
-    
-}
 
 </script>
