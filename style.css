@@ -1,5 +1,5 @@
-body{
-    background-color: rgb(13, 187, 187);
+body {
+  background-color: rgb(243, 17, 85);
 }
 
 form {
@@ -8,6 +8,12 @@ form {
   width: 30%;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   padding: 30px;
+}
+.F1{
+  color: white;
+  font-size: 45px;
+  font-weight: bolder;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 
@@ -30,6 +36,7 @@ input[type="date"] {
   margin-bottom: 16px;
   resize: vertical;
 }
+
 input[type="text"] {
   width: 100%;
   padding: 12px;
@@ -40,6 +47,7 @@ input[type="text"] {
   margin-bottom: 16px;
   resize: vertical;
 }
+
 input[type="text"],
 select,
 textarea {
@@ -52,48 +60,167 @@ textarea {
   margin-bottom: 16px;
   resize: vertical;
 }
-.cont1{
-    background-color: white;
-    border-radius: 2px solid black;
-    border-radius: 22.5px;
-    justify-content: center;
-    position: absolute;
-    right: 55rem;
-    height: 80vh;
-    width: 40vw;
+
+.cont1 {
+  /* background-color: white; */
+  background-image: url("https://storage.pixteller.com/designs/designs-images/2019-03-27/05/simple-background-backgrounds-passion-simple-1-5c9b95c3a34f9.png");
+  background-repeat: no-repeat;
+  border-radius: 2px solid black;
+  border-radius: 22.5px;
+  justify-content: center;
+  position: absolute;
+  right: 55rem;
+  height: 80vh;
+  width: 40vw;
 }
-button{
-    height: 60px;
-    width: 350px;
-    border: 2px solid black;
-    border-radius: 22.5px;
-    background: rgb(100, 6, 100);
-    color: white;
-    margin-left: 6%;
-    margin-bottom: 1%;
+
+button {
+  height: 60px;
+  width: 350px;
+  border: 2px solid black;
+  border-radius: 22.5px;
+  background: rgb(100, 6, 100);
+  color: white;
+  margin-left: 6%;
+  margin-bottom: 1%;
 }
-.cont3{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
+.cont3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.cont{
-    position: relative;
+
+.cont {
+  position: relative;
 }
-.cont2{
-    background-color: white;
-    border-radius: 2px solid black;
-    border-radius: 22.5px;
-    justify-content: center;
-    position: absolute;
-    left: 50%;
-    height: 80vh;
-    width: 100vh;
+
+.cont2 {
+  background-image: url("https://storage.pixteller.com/designs/designs-images/2019-03-27/05/simple-background-backgrounds-passion-simple-1-5c9b95c3a34f9.png");
+  background-repeat: no-repeat;
+  border-radius: 2px solid black;
+  color: white;
+  border-radius: 22.5px;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  height: 70vh;
+  width: 100vh;
 }
+
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 60%;
+  margin: auto;
+  margin-top: 50px;
+  text-align: center;
+}
+
+table td,
+table th {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+table tr:nth-child(even) {
+  background-color: #8caacf;
+}
+
+table tr:hover {
+  background-color: #ddd;
+}
+
+table th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #0468aa;
+  color: white;
+  text-align: center;
+}
+
 button:hover {
   background-color: #3973b6;
 }
-h1{
-    color: purple;
-    text-align: center;
+
+h1 {
+  color: purple;
+  text-align: center;
+}
+
+input[type="submit"] {
+  background-color: #2b619e;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 20px;
+}
+
+.form-box {
+  background: white;
+  padding: 15px;
+  max-width: 400px;
+  margin: auto;
+  border-radius: 5px;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.events {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.card {
+  background: rgb(9, 3, 63);
+  padding: 15px;
+  width: 220px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.delete {
+  background: red;
+  margin-top: 10px;
+}
+
+.delete-btn {
+  background: red;
+  margin-top: 10px;
+}
+
+#eventsContainer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
 }
